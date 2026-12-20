@@ -2,7 +2,7 @@
 #
 # IMPORTANT (Workers Builds) : "name" doit être IDENTIQUE au nom du Worker créé
 # dans le tableau de bord Cloudflare, sinon la compilation échoue.
-name = "name = "smart-manager"
+name = "smart-manager"
 main = "worker.mjs"
 # nodejs_compat + date >= 2025-09-01 sont requis pour cloudflare:node (httpServerHandler).
 compatibility_date = "2026-06-01"
