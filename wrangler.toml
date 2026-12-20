@@ -1,33 +1,12 @@
-# SMART MANAGER — Worker principal (API Express + interface privée en assets).
-#
-# IMPORTANT (Workers Builds) : "name" doit être IDENTIQUE au nom du Worker créé
-# dans le tableau de bord Cloudflare, sinon la compilation échoue.
-name = "smart-manager"
+name = "flo-la-boss-smart-manager-bridge"
 main = "worker.mjs"
-# nodejs_compat + date >= 2025-09-01 sont requis pour cloudflare:node (httpServerHandler).
 compatibility_date = "2026-06-01"
-compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
 [observability]
 enabled = true
 
-# Interface privée (public/) servie par Cloudflare ; seules les routes /api/* passent par le Worker.
-[assets]
-directory = "./public"
-binding = "ASSETS"
-run_worker_first = ["/api/*"]
-
-# Hyperdrive : l'identifiant n'est pas un secret (la chaîne de connexion l'est, elle reste dans Cloudflare).
-[[hyperdrive]]
-binding = "HYPERDRIVE"
-id = "0bf5202d45fa46a79b484dea50d1ce7a"
-
-# Variables NON sensibles uniquement. Tout le reste (JWT_SECRET, SHOP_API_KEY, SMS_*,
-# PAYMENT_*) se définit comme SECRET : voir docs/DEPLOY-CLOUDFLARE.md.
-[vars]
-JWT_EXPIRES_IN = "8h"
-SMS_SENDER = "FLO LA BOSS"
-# Origines supplémentaires autorisées (CORS), séparées par des virgules. Laisser vide :
-# l'interface est servie par le même Worker (même origine, toujours acceptée).
-CORS_ORIGINS = ""
+# Configure these as Worker variables/secrets in the Cloudflare dashboard:
+# ALLOWED_ORIGIN = exact public origin of the shop, e.g. https://flo.example
+# SMART_MANAGER_API_URL = base URL of the deployed SMART MANAGER API
+# SMART_MANAGER_SHOP_API_KEY = SECRET; set with `wrangler secret put SMART_MANAGER_SHOP_API_KEY`
